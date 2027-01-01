@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>تأكيد البريد الإلكتروني</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;display:grid;place-items:center;padding:22px;
+      font-family:Tahoma,Arial,sans-serif;color:#eef4ff;
+      background:radial-gradient(circle at 15% 10%,#233d65 0,transparent 35%),linear-gradient(145deg,#0b1220,#17243a)}
+    .card{width:min(100%,470px);padding:34px 26px;border:1px solid #34445e;border-radius:22px;
+      background:rgba(19,31,50,.94);box-shadow:0 22px 70px #0006;text-align:center}
+    .logo{width:68px;height:68px;margin:0 auto 18px;border-radius:20px;display:grid;place-items:center;
+      background:#203b5c;font-size:32px}
+    h1{font-size:25px;margin:10px 0 12px}
+    p{color:#b9c7da;line-height:1.9;margin:0}
+    .status{margin:22px 0 0;padding:15px;border-radius:13px;background:#1b2b42;color:#dce8f7;line-height:1.8}
+    .success{background:#123b2d;color:#c9f7df}
+    .error{background:#48212a;color:#ffd5dc}
+    .btn{display:inline-block;margin-top:22px;padding:12px 20px;border:0;border-radius:11px;
+      background:#4b9cff;color:#07182a;font-weight:bold;text-decoration:none;cursor:pointer}
+    .small{font-size:12px;color:#91a3bb;margin-top:20px}
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="logo" aria-hidden="true">✉️</div>
+    <h1 id="title">جارٍ تأكيد بريدك الإلكتروني</h1>
+    <p id="description">يرجى الانتظار قليلاً، نتحقق من رابط التأكيد.</p>
+    <div id="status" class="status" role="status" aria-live="polite">جاري التحقق…</div>
+    <a class="btn" id="returnBtn" href="YOUR_GAME_RETURN_LINK" hidden>العودة إلى اللعبة</a>
+    <div class="small">إذا لم يفتح الزر اللعبة، ارجع إليها يدوياً.</div>
+  </main>
+
+  <!-- ضع رابط مشروع Supabase والمفتاح العام anon/publishable أدناه -->
+  <script type="module">
+    import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+
+    const SUPABASE_URL = "https://yglebldjnibpyfxclrgn.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_HmNUTmJkzq3o4fLzwU5_gA_n2_zPr7d";
+
+    const title = document.getElementById("title");
+    const description = document.getElementById("description");
+    const statusBox = document.getElementById("status");
+    const returnBtn = document.getElementById("returnBtn");
+
+    function showSuccess() {
+      title.textContent = "تم تأكيد البريد الإلكتروني!";
+      description.textContent = "تم التحقق من بريدك الإلكتروني بنجاح. يمكنك الآن العودة إلى اللعبة.";
+      statusBox.textContent = "✓ بريدك الإلكتروني مؤكد بنجاح.";
+      statusBox.className = "status success";
+      returnBtn.hidden = false;
+    }
+
+    function showError(message) {
+      title.textContent = "تعذّر تأكيد البريد";
+      description.textContent = "قد يكون رابط التأكيد منتهي الصلاحية أو تم استخدامه مسبقاً.";
+      statusBox.textContent = message || "اطلب رسالة تأكيد جديدة من داخل اللعبة.";
+      statusBox.className = "status error";
+    }
+
+    async function confirmEmail() {
+      if (SUPABASE_URL.startsWith("YOUR_") || SUPABASE_ANON_KEY.startsWith("YOUR_")) {
+        showError("يجب أولاً وضع Supabase Project URL و anon/publishable key داخل ملف HTML.");
+        return;
+      }
+
+      try {
+        const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        const url = new URL(window.location.href);
+        const tokenHash = url.searchParams.get("token_hash");
+        const type = url.searchParams.get("type");
+        const code = url.searchParams.get("code");
+
+        if (tokenHash && (type === "signup" || type === "email")) {
+          const { error } = await supabase.auth.verifyOtp({ token_hash: tokenHash, type });
+          if (error) throw error;
+          showSuccess();
+          return;
+        }
+
+        // يدعم أيضاً روابط PKCE التي تحتوي على code
+        if (code) {
+          const { error } = await supabase.auth.exchangeCodeForSession(code);
+          if (error) throw error;
+          showSuccess();
+          return;
+        }
+
+        // إذا كان الرابط يعيد جلسة مؤكدة مسبقاً
+        const { data: { session } } = await supabase.auth.getSession();
+        if (session?.user?.email_confirmed_at) {
+          showSuccess();
+          return;
+        }
+
+        showError("رابط التأكيد غير مكتمل. افتح الرابط الذي وصلك في رسالة البريد الإلكتروني.");
+      } catch (err) {
+        showError(err?.message || "حدث خطأ أثناء التحقق. حاول طلب رابط جديد.");
+      }
+    }
+
+    confirmEmail();
+  </script>
+</body>
+</html>
