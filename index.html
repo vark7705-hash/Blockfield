@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1220"><title>Blockfield | Admin Control</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');
+:root{color-scheme:dark;--bg:#080e19;--panel:#101a2a;--panel2:#142238;--line:rgba(148,174,207,.14);--muted:#91a3ba;--text:#edf4ff;--cyan:#42d6df;--blue:#568cff;--green:#39d6a0;--red:#ff647c;--amber:#ffbd62;--shadow:0 18px 50px rgba(0,0,0,.28)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;color:var(--text);font:15px/1.7 'IBM Plex Sans Arabic',system-ui,sans-serif;background:radial-gradient(ellipse at 12% 0%,rgba(45,111,190,.19),transparent 34%),radial-gradient(ellipse at 95% 18%,rgba(35,190,177,.11),transparent 28%),var(--bg)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(to bottom,black,transparent 80%)}
+.wrap{width:min(1120px,calc(100% - 32px));margin:auto;padding:28px 0 60px;position:relative}.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}.brand{display:flex;align-items:center;gap:13px}.logo{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;font-size:23px;font-weight:700;background:linear-gradient(135deg,#42d6df,#4779f5 62%,#855cf6);box-shadow:0 8px 28px #3479e944}.brand h1{font-size:19px;line-height:1.25;margin:0;letter-spacing:.2px}.brand small{color:var(--muted);font-size:12px}.top-actions{display:flex;align-items:center;gap:10px}.status-pill{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:#101c2c;padding:7px 12px;border-radius:99px;color:#b9c9dc;font-size:12px}.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
+.hero{padding:27px 28px;border:1px solid rgba(89,158,220,.2);border-radius:23px;background:linear-gradient(115deg,rgba(33,72,117,.78),rgba(17,35,57,.88) 55%,rgba(26,57,74,.7));box-shadow:var(--shadow);margin-bottom:20px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:230px;height:230px;border-radius:50%;left:-65px;top:-130px;background:linear-gradient(135deg,rgba(66,214,223,.22),rgba(86,140,255,.04));filter:blur(2px)}.hero h2{margin:0 0 5px;font-size:clamp(21px,3vw,28px)}.hero p{margin:0;color:#b5c8dd;font-size:13px}.hero-tag{display:inline-flex;margin-top:16px;padding:5px 10px;border-radius:7px;background:#47cbd51c;color:#83e8e8;border:1px solid #56d6df35;font-size:11px;letter-spacing:.4px}
+#login{max-width:490px;margin:28px auto 22px;padding:23px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#15243a,#0f1929);box-shadow:var(--shadow)}#login legend{padding:0 9px;color:#9cecf0;font-weight:700;font-size:16px}#login .login-head{margin-bottom:14px}#login .login-head strong{font-size:18px}#login .login-head p{margin:3px 0;color:var(--muted);font-size:12px}
+.layout{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:17px}.card{grid-column:span 6;min-width:0;padding:21px;border:1px solid var(--line);border-radius:19px;background:linear-gradient(150deg,rgba(20,33,52,.97),rgba(13,23,38,.97));box-shadow:0 12px 35px rgba(0,0,0,.17);transition:border-color .22s,transform .22s,box-shadow .22s}.card:hover{border-color:rgba(82,178,213,.3);box-shadow:0 16px 40px rgba(0,0,0,.24);transform:translateY(-2px)}.wide{grid-column:span 12}.third{grid-column:span 4}.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}.section-title{display:flex;align-items:center;gap:11px}.section-icon{width:37px;height:37px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#2a8eaa38,#526df52e);border:1px solid #5ac7dc2b;font-size:17px}.section-head h3{font-size:15px;margin:0}.section-head p{font-size:11px;color:var(--muted);margin:1px 0 0}.mini-tag{font-size:10px;color:#9eb2ca;background:#ffffff08;border:1px solid var(--line);padding:4px 8px;border-radius:20px}
+input,textarea,button{font:inherit}input:not([type=checkbox]),textarea{width:100%;min-width:0;margin:5px 0;padding:11px 13px;border-radius:11px;border:1px solid #293b53;background:#0b1524;color:var(--text);outline:none;transition:border-color .2s,box-shadow .2s,background .2s}input::placeholder,textarea::placeholder{color:#71849c}input:focus,textarea:focus{border-color:#4ebfcf;box-shadow:0 0 0 3px #42c9d51a;background:#0e1b2c}input[type=file]{padding:9px;color:var(--muted);font-size:12px}input[type=file]::file-selector-button{border:0;border-radius:7px;padding:7px 10px;margin-left:9px;background:#243b58;color:#d8eaff;cursor:pointer}input[type=checkbox]{accent-color:#43cbd2;width:17px;height:17px;vertical-align:middle}textarea{resize:vertical;min-height:88px}label{color:#b8c8da;font-size:13px;display:flex;align-items:center;gap:8px;margin:8px 0}
+button{width:100%;border:1px solid transparent;border-radius:11px;padding:10px 14px;margin:5px 0;color:white;cursor:pointer;font-weight:600;font-size:13px;background:linear-gradient(110deg,#287eae,#3c70d5);box-shadow:0 5px 15px rgba(42,111,190,.16);transition:filter .18s,transform .18s,box-shadow .18s}button:hover{filter:brightness(1.12);transform:translateY(-1px);box-shadow:0 8px 20px rgba(42,111,190,.24)}button:active{transform:translateY(0) scale(.99)}button:disabled{opacity:.55;cursor:not-allowed;transform:none}.btn-secondary{background:#1b2a40;border-color:#344760;color:#cbd9e9;box-shadow:none}.btn-green{background:linear-gradient(110deg,#168b76,#20b88e)}.btn-red{background:linear-gradient(110deg,#a83e58,#df5268)}.btn-amber{background:linear-gradient(110deg,#a66a29,#d99b3d)}.btn-row{display:grid;grid-template-columns:1fr 1fr;gap:9px}.btn-row button{margin:4px 0}.hint{font-size:11px;color:var(--muted);margin:5px 0 10px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin:0 0 17px}.stat{padding:15px 16px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(135deg,#192b43,#122035)}.stat span{display:block;color:var(--muted);font-size:11px}.stat strong{display:block;font-size:24px;line-height:1.5;margin-top:2px;background:linear-gradient(90deg,#eafaff,#6bdde2);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:13px}table{border-collapse:collapse;width:100%;min-width:620px;font-size:12px;text-align:right}thead{background:#1a2b42;color:#b8d4e9}th{font-weight:600;padding:12px 13px;white-space:nowrap}td{padding:11px 13px;border-top:1px solid #ffffff0b;color:#c9d6e5;white-space:nowrap}tbody tr{cursor:pointer;transition:background .15s}tbody tr:hover{background:#24496a55}tbody tr.selected{background:#287c9b35}#playerCount{white-space:nowrap}#players:empty:after{content:"سجّل الدخول لعرض قائمة اللاعبين";display:block;padding:20px;color:var(--muted)}
+#msg{position:sticky;top:10px;z-index:5;margin:0 0 15px;padding:10px 14px;border-radius:11px;background:#14263b;border:1px solid #3a6d8a;color:#bceef0;font-size:12px;box-shadow:0 8px 25px #0003;min-height:42px}#msg:empty{display:none}.danger-note{padding:9px 11px;border-radius:9px;background:#ffbd6210;border:1px solid #ffbd6228;color:#d9b77f;font-size:11px;margin:8px 0 12px}.divider{height:1px;background:var(--line);margin:14px 0}footer{text-align:center;color:#61758d;font-size:11px;padding:24px 0 0} [hidden]{display:none!important}
+@media(max-width:760px){.wrap{width:min(100% - 22px,620px);padding-top:16px}.card,.third{grid-column:span 12}.hero{padding:22px 19px}.card{padding:17px}.topbar{align-items:flex-start}.status-pill{font-size:10px}.stats{gap:7px}.stat{padding:12px 10px}.stat strong{font-size:21px}.stat span{font-size:10px}}
+@media(max-width:390px){.brand h1{font-size:16px}.logo{width:42px;height:42px}.top-actions{gap:5px}.status-pill{padding:6px 8px}.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:span 2}}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:14px}.tabs button{flex:1;white-space:nowrap;background:#1b2a40}.tabs button.on{background:#287eae}#orders>div,#reports>div{border-top:1px solid var(--line);padding:10px 0;overflow-wrap:anywhere}
+select{width:100%;padding:11px;border-radius:11px;background:#0b1524;color:var(--text);border:1px solid #293b53;font:inherit}
+</style></head>
+<body><main class="wrap">
+<header class="topbar"><div class="brand"><div class="logo">B</div><div><h1>BLOCKFIELD <span style="color:#67dbe0">CONTROL</span></h1><small>لوحة إدارة اللعبة والتحكم بالخدمات</small></div></div><div class="top-actions"><div class="status-pill"><i class="dot"></i> لوحة الإدارة</div><button id="logout" class="btn-secondary" hidden onclick="logout()" style="width:auto;margin:0;padding:8px 12px">خروج ↗</button></div></header>
+<nav id="tabs" class="tabs"></nav>
+<p id="msg" role="status" aria-live="polite"></p>
+<fieldset id="login"><legend>تسجيل دخول المدير</legend><div class="login-head"><strong>مرحباً بعودتك</strong><p>سجّل الدخول بحساب المدير للوصول إلى أدوات التحكم.</p></div><input id="em" type="email" placeholder="البريد الإلكتروني" autocomplete="username"><input id="pw" type="password" placeholder="كلمة المرور" autocomplete="current-password"><button onclick="login()">دخول إلى لوحة التحكم ←</button></fieldset>
+<section class="layout">
+<section class="card wide"><div class="section-head"><div class="section-title"><div class="section-icon">◈</div><div><h3>مراقبة اللاعبين</h3><p>إحصائيات مباشرة وقائمة الحسابات</p></div></div><span class="mini-tag" id="playerCount">بانتظار الاتصال</span></div>
+<div class="stats"><div class="stat"><span>اللاعبون المتصلون</span><strong id="onlineStat">—</strong></div><div class="stat"><span>إجمالي اللاعبين</span><strong id="totalStat">—</strong></div><div class="stat"><span>نشاط آخر 24 ساعة</span><strong id="dayStat">—</strong></div></div>
+<input id="q" placeholder="بحث باسم اللاعب أو المعرّف" oninput="filterPlayers()"><div class="table-wrap"><table><thead><tr><th>اسم اللاعب</th><th>الخبرة XP</th><th>آخر ظهور</th><th>معرّف اللاعب UUID</th></tr></thead><tbody id="players"></tbody></table></div><p class="hint">اضغط على لاعب لتحديده. يمكنك تحديد أكثر من لاعب لإرسال رسالة جماعية مخصصة.</p></section>
+<section class="card"><div class="section-head"><div class="section-title"><div class="section-icon">⛨</div><div><h3>إدارة الحظر</h3><p>حظر الحسابات أو إعادة تفعيلها</p></div></div><span class="mini-tag">MODERATION</span></div><p class="hint">اختر لاعباً من الجدول أو أدخل UUID يدوياً.</p><input id="banid" placeholder="UUID اللاعب"><input id="banreason" placeholder="سبب الحظر"><label style="display:block">تاريخ انتهاء الحظر (اتركه فارغاً للحظر الدائم)</label><input id="banuntil" type="datetime-local"><div class="btn-row"><button class="btn-red" onclick="banPlayer()">حظر اللاعب</button><button class="btn-green" onclick="unbanPlayer()">رفع الحظر</button></div></section>
+<section class="card"><div class="section-head"><div class="section-title"><div class="section-icon">✉</div><div><h3>مركز الرسائل</h3><p>إرسال الإعلانات للاعبين</p></div></div><span class="mini-tag">BROADCAST</span></div><input id="at" placeholder="عنوان الرسالة"><textarea id="ab" placeholder="اكتب نص الإعلان هنا..."></textarea><input id="to" placeholder="UUID اللاعبين المحددين (فارغ = للجميع)"><p class="hint">يمكنك إرسال الرسالة إلى اللاعبين المحددين أو إلى جميع اللاعبين.</p><button onclick="send()">إرسال الإعلان ↗</button></section>
+<section class="card"><div class="section-head"><div class="section-title"><div class="section-icon">⚙</div><div><h3>إعدادات السيرفر</h3><p>الترحيب ووضع الصيانة</p></div></div><span class="mini-tag">SERVER</span></div><label>رسالة الترحيب</label><input id="wel" placeholder="رسالة تظهر للاعبين عند الدخول"><button onclick="setc('welcome',$('wel').value)">حفظ رسالة الترحيب</button><div class="divider"></div><label>رسالة الصيانة</label><input id="mm" placeholder="سبب أو تفاصيل الصيانة"><div class="btn-row"><button class="btn-amber" onclick="maint(true)">تفعيل الصيانة</button><button class="btn-secondary" onclick="maint(false)">إيقاف الصيانة</button></div></section>
+<section class="card"><div class="section-head"><div class="section-title"><div class="section-icon">⇧</div><div><h3>إصدار تحديث جديد</h3><p>رفع APK ونشر إصدار اللعبة</p></div></div><span class="mini-tag">RELEASE</span></div><input id="vc" type="number" placeholder="رقم الإصدار (مثلاً 48)"><input id="vn" placeholder="اسم الإصدار"><textarea id="no" placeholder="ملاحظات وتفاصيل التحديث"></textarea><label>ملف APK</label><input id="apk" type="file" accept=".apk,application/vnd.android.package-archive"><button class="btn-secondary" onclick="uploadApk()">رفع ملف APK وتعبئة الرابط</button><div class="divider"></div><input id="ur" placeholder="رابط التحميل https://"><input id="sz" type="number" placeholder="حجم الملف بالميغابايت"><label><input id="md" type="checkbox"> هذا التحديث إجباري</label><button class="btn-green" onclick="release()">نشر التحديث</button></section>
+<section class="card"><div class="section-head"><div class="section-title"><div class="section-icon">▧</div><div><h3>مكتبة الصور والصوتيات</h3><p>تخصيص ملفات محتوى اللعبة</p></div></div><span class="mini-tag">ASSETS</span></div><div class="danger-note">اسم المحتوى يجب أن يطابق الاسم المستخدم داخل اللعبة، مثل ground_desert أو menu_bg أو music_menu.</div><input id="cn" placeholder="اسم المحتوى (بالإنجليزية)"><label>اختر ملفاً (JPG / PNG / OGG / MP3)</label><input id="cf" type="file" accept=".jpg,.png,.ogg,.mp3"><p class="hint">الحد الأقصى لحجم الملف: 8 MB.</p><div class="btn-row"><button class="btn-green" onclick="uploadContent()">رفع ونشر</button><button class="btn-red" onclick="removeContent()">حذف والرجوع للأصلي</button></div></section>
+<section class="card wide"><h3>طلبات الذهب</h3><div class="btn-row"><button onclick="showOrders(false)">غير المنفذة (<span id="nP">0</span>)</button><button class="btn-secondary" onclick="showOrders(true)">المنفذة (<span id="nD">0</span>)</button></div><div id="orders"></div></section>
+<section class="card"><div class="section-head"><h3>المحظورون</h3></div><button class="btn-secondary" onclick="loadLists()">تحديث القوائم</button><div id="bans"></div></section>
+<section class="card"><div class="section-head"><h3>آخر الرسائل المرسلة</h3></div><div id="anns"></div></section>
+<section class="card wide"><h3>البلاغات ومشاكل اللاعبين</h3><div class="btn-row"><button onclick="showReports(false)">الجديدة (<span id="nR">0</span>)</button><button class="btn-secondary" onclick="showReports(true)">المعالجة</button></div><div id="reports"></div></section>
+<section class="card wide"><h3>تفاصيل اللاعبين والهدايا 🎁</h3><p id="sum" class="hint"></p><input id="pq" placeholder="بحث بالاسم أو المعرّف" oninput="drawPlayers()"><label><input id="buyers" type="checkbox" onchange="drawPlayers()"> المشترين فقط</label>
+<div class="table-wrap"><table><thead><tr><th>اللاعب</th><th>الرتبة</th><th>الذهب الحالي</th><th>ذهب مشترى</th><th>المدفوع USDT</th><th>قتل / موت</th><th>فوز / مباريات</th><th>آخر ظهور</th><th>تاريخ التسجيل</th></tr></thead><tbody id="pl"></tbody></table></div>
+<p class="hint">اضغط على لاعب أو أكثر لتحديده.</p><input id="gg" type="number" min="0" placeholder="كمية الذهب (اختياري)"><select id="gr"></select><button class="btn-green" onclick="gift()">إرسال للمحددين (<span id="ns">0</span>)</button></section>
+</section><footer>BLOCKFIELD CONTROL PANEL · إدارة اللعبة</footer></main>
+<script>
+const U='https://yglebldjnibpyfxclrgn.supabase.co',K='sb_publishable_HmNUTmJkzq3o4fLzwU5_gA_n2_zPr7d';
+const $=id=>document.getElementById(id); let T='';
+async function api(path,body,prefer){
+  const h={apikey:K,'Content-Type':'application/json'};
+  if(T)h.Authorization='Bearer '+T;
+  if(prefer)h.Prefer=prefer;
+  const r=await fetch(U+path,{method:'POST',headers:h,body:JSON.stringify(body)});
+  const t=await r.text();
+  if(!r.ok){$('msg').textContent='خطأ: '+t;throw new Error(t)}
+  $('msg').textContent='تم';
+  return t?JSON.parse(t):null;
+}
+async function login(){
+  window.Notification?.requestPermission?.();
+  try {
+    const data=await api('/auth/v1/token?grant_type=password',{email:$('em').value,password:$('pw').value});
+    T=data.access_token;
+    await refresh();
+    loadLists().catch(()=>{});
+    loadInbox().catch(()=>{});
+    loadPlayers().catch(()=>{});
+    if($('msg').textContent.startsWith('هذا الحساب ليس مديراً')) {
+      T='';
+      $('login').hidden=false;
+      return;
+    }
+    $('login').hidden=true;
+    $('logout').hidden=false;
+    if(!window.bfAdminTimer) window.bfAdminTimer=setInterval(()=>refresh().catch(()=>{}),30000);
+  } catch(e) {$('msg').textContent='تعذر الدخول أو الحساب ليس مديراً';}
+}
+async function refresh(){
+  let s;
+  try { s=await api('/rest/v1/rpc/bf_admin_stats',{}); }
+  catch(e) {
+    $('msg').textContent='هذا الحساب ليس مديراً أو تعذر تحميل الإحصائيات';
+    throw e;
+  }
+  if(!s || typeof s!=='object' || !Array.isArray(s.players)){
+    $('msg').textContent='هذا الحساب ليس مديراً أو لا يملك صلاحية الإحصائيات';
+    throw new Error('admin stats unavailable');
+  }
+  $('onlineStat').textContent=s.online ?? '—';
+  $('totalStat').textContent=s.total ?? '—';
+  $('dayStat').textContent=s.day ?? '—';
+  $('playerCount').textContent=`${s.players.length} لاعب`;
+  $('players').replaceChildren(...s.players.map(p=>{
+    const tr=document.createElement('tr');
+    for(const v of [p.username ?? '—',p.xp ?? 0,p.last_seen ? new Date(p.last_seen).toLocaleString('ar') : '—',p.id ?? '—']){
+      const td=tr.insertCell();td.textContent=v;
+    }
+    const mark=()=>tr.style.background=targets().includes(p.id)?'#3a7bd555':'';
+    mark();
+    tr.onclick=()=>{
+      const t=targets(),i=t.indexOf(p.id);
+      if(i<0){t.push(p.id);$('banid').value=p.id}else t.splice(i,1);
+      $('to').value=t.join(',');mark();
+    };
+    return tr;
+  }));
+}
+function filterPlayers(){
+  const q=$('q').value.trim().toLowerCase();
+  for(const tr of $('players').children)tr.hidden=!tr.textContent.toLowerCase().includes(q);
+}
+async function rest(path,method='GET'){
+  const r=await fetch(U+'/rest/v1/'+path,{method,headers:{apikey:K,Authorization:'Bearer '+T}});
+  if(!r.ok){$('msg').textContent='خطأ: '+await r.text();throw new Error('rest')}
+  return method==='GET'?r.json():null;
+}
+function row(text,label,action){
+  const d=document.createElement('div'),s=document.createElement('p'),b=document.createElement('button');
+  s.textContent=text;b.textContent=label;b.className='btn-secondary';
+  b.onclick=async()=>{if(!confirm(label+'؟'))return;await action();await loadLists()};
+  d.append(s,b);return d;
+}
+async function loadLists(){
+  if(!T)return;
+  const bans=await rest('bf_bans?select=player_id,reason,expires_at');
+  $('bans').replaceChildren(...bans.map(x=>row(`${x.player_id} — ${x.reason??''}`,'رفع الحظر',
+    ()=>rest('bf_bans?player_id=eq.'+encodeURIComponent(x.player_id),'DELETE'))));
+  const anns=await rest('bf_announcements?select=id,title,target&order=id.desc&limit=10');
+  $('anns').replaceChildren(...anns.map(x=>row(`${x.title} — ${x.target?'خاصة':'للكل'}`,'حذف',
+    ()=>rest('bf_announcements?id=eq.'+x.id,'DELETE'))));
+}
+async function banPlayer(){
+  try {
+  const id=$('banid').value.trim();
+  if(!id){$('msg').textContent='أدخل UUID اللاعب أو اختره من الجدول';return;}
+  const reason=$('banreason').value.trim()||'مخالفة قواعد اللعبة';
+  const raw=$('banuntil').value;
+  const expires_at=raw?new Date(raw).toISOString():null;
+  await api('/rest/v1/bf_bans?on_conflict=player_id',
+    {player_id:id,reason,expires_at},'resolution=merge-duplicates');
+  $('msg').textContent='تم تسجيل الحظر. سيُرفض دخوله عند فحص الحساب التالي.';
+  } catch(e) { $('msg').textContent='تعذر تنفيذ الحظر: '+(e.message||e); }
+}
+async function unbanPlayer(){
+  const id=$('banid').value.trim();
+  if(!id){$('msg').textContent='أدخل UUID اللاعب أو اختره من الجدول';return;}
+  const h={apikey:K,Authorization:'Bearer '+T};
+  const r=await fetch(U+'/rest/v1/bf_bans?player_id=eq.'+encodeURIComponent(id),
+    {method:'DELETE',headers:h});
+  if(!r.ok){$('msg').textContent='تعذر رفع الحظر: '+await r.text();return;}
+  $('msg').textContent='تم رفع الحظر';
+}
+function targets(){return $('to').value.split(',').map(x=>x.trim()).filter(Boolean)}
+async function send(){
+  try {
+  const title=$('at').value.trim(),body=$('ab').value.trim(),t=targets();
+  if(!T){$('msg').textContent='سجّل الدخول أولاً';return}
+  if(!title||!body){$('msg').textContent='اكتب العنوان والنص';return}
+  if(!confirm(t.length?`إرسال إلى ${t.length} لاعب؟`:'إرسال لكل اللاعبين؟'))return;
+  await api('/rest/v1/bf_announcements',t.length?t.map(target=>({title,body,target})):{title,body,target:null});
+  $('msg').textContent='تم الإرسال';
+  } catch(e) { $('msg').textContent='تعذر إرسال الرسالة: '+(e.message||e); }
+}
+const setc=(key,value)=>api('/rest/v1/bf_config?on_conflict=key',{key,value},'resolution=merge-duplicates');
+async function maint(on){await setc('maintenance_message',$('mm').value);await setc('maintenance',String(on))}
+let O=[],R=[],doneO=false,doneR=false,seen=null;
+const el=(tag,text)=>{const e=document.createElement(tag);e.textContent=text;return e};
+const when=d=>d?new Date(d).toLocaleString('ar'):'';
+async function loadInbox(){
+  if(!T)return;
+  O=await rest('bf_gold_orders?select=*&order=id.desc&limit=100');
+  R=await rest('bf_player_reports?select=*&order=id.desc&limit=100');
+  const keys=[...O.map(o=>'o'+o.id),...R.map(r=>'r'+r.id)];
+  const fresh=seen?keys.filter(k=>!seen.has(k)):[];
+  seen=new Set(keys);
+  if(fresh.length)alertAdmin(`وصلك ${fresh.length} طلب أو بلاغ جديد`);
+  showOrders(doneO);showReports(doneR);
+}
+function alertAdmin(text){
+  $('msg').textContent='🔔 '+text;
+  navigator.vibrate?.([200,100,200]);
+  try{const a=new AudioContext(),o=a.createOscillator();o.connect(a.destination);o.start();o.stop(a.currentTime+.25)}catch(e){}
+  try{if(window.Notification&&Notification.permission==='granted')new Notification(text)}catch(e){}
+}
+function act(label,fn){const b=el('button',label);b.onclick=async()=>{if(confirm(label+'؟')){await fn();await loadInbox()}};return b}
+function showOrders(done){
+  doneO=done;
+  const wait=O.filter(o=>o.status==='pending');
+  $('nP').textContent=wait.length;$('nD').textContent=O.length-wait.length;
+  const list=done?O.filter(o=>o.status!=='pending'):wait;
+  $('orders').replaceChildren(...(list.length?list.map(o=>{
+    const d=el('div','');
+    d.append(el('b',`#${o.id} · ${o.coins} ذهب · ${o.usdt} USDT`),el('p',`اللاعب: ${o.uid}`),el('p',`رقم العملية: ${o.txid} · ${when(o.created_at)}`));
+    const i=new Image();i.src='data:image/jpeg;base64,'+encodeURI(o.shot);i.style.maxWidth='220px';
+    d.append(i);
+    if(done)d.append(el('p',o.status==='approved'?'✅ تم التنفيذ':'❌ مرفوض'));
+    else for(const [t,ok] of [['تأكيد وإرسال الذهب',true],['رفض',false]])d.append(act(t,()=>api('/rest/v1/rpc/bf_review_order',{oid:o.id,ok})));
+    return d;
+  }):[el('p','لا توجد طلبات هنا')]));
+}
+function showReports(done){
+  doneR=done;
+  const open=R.filter(r=>r.status!=='done');
+  $('nR').textContent=open.length;
+  const names={bug:'خلل',crash:'توقف',improve:'تحسين',player:'لاعب مخالف',other:'أخرى'};
+  const list=done?R.filter(r=>r.status==='done'):open;
+  $('reports').replaceChildren(...(list.length?list.map(r=>{
+    const d=el('div','');
+    d.append(el('b',`#${r.id} · ${names[r.kind]??r.kind}`),el('p',r.body),el('p',`${r.uid??''} ${r.target??''} · ${when(r.created_at)}`));
+    if(!done)d.append(act('تمت المعالجة',async()=>{const x=await fetch(U+'/rest/v1/bf_player_reports?id=eq.'+r.id,{method:'PATCH',headers:{apikey:K,Authorization:'Bearer '+T,'Content-Type':'application/json'},body:'{"status":"done"}'});if(!x.ok)$('msg').textContent='خطأ: '+await x.text()}));
+    return d;
+  }):[el('p','لا توجد بلاغات هنا')]));
+}
+const TABS=[['اللاعبين',[0,1,7,10]],['الطلبات',[6]],['البلاغات',[9]],['الرسائل',[2,8]],['الإعدادات',[3,4,5]]];
+function tab(n){
+  document.querySelectorAll('.layout>.card').forEach((c,i)=>c.hidden=!TABS[n][1].includes(i));
+  [...$('tabs').children].forEach((b,i)=>b.className=i===n?'on':'');
+}
+$('tabs').append(...TABS.map(([name],i)=>{const b=el('button',name);b.onclick=()=>tab(i);return b}));
+tab(0);
+setInterval(()=>loadInbox().catch(()=>{}),20000);
+const RANKS=[[0,'جندي'],[300,'جندي أول'],[800,'عريف'],[1600,'رقيب'],[2800,'رقيب أول'],[4500,'ملازم'],[7000,'نقيب'],[10500,'رائد'],[15000,'عقيد'],[22000,'لواء']];
+const rankName=xp=>RANKS.filter(r=>xp>=r[0]).pop()[1];
+let P=[];const sel=new Set();
+$('gr').append(new Option('بدون تغيير الرتبة',0),...RANKS.slice(1).map(([x,n])=>new Option('رفع الرتبة إلى '+n,x)));
+async function loadPlayers(){if(!T)return;P=await api('/rest/v1/rpc/bf_admin_players',{})||[];drawPlayers()}
+function drawPlayers(){
+  const q=$('pq').value.trim().toLowerCase(),b=P.filter(p=>p.bought>0);
+  $('sum').textContent=`مجموع الذهب عند اللاعبين: ${P.reduce((s,p)=>s+p.coins,0)} · المشترين: ${b.length} · مجموع المدفوع: ${b.reduce((s,p)=>s+Number(p.usdt),0)} USDT`;
+  $('ns').textContent=sel.size;
+  $('pl').replaceChildren(...P.filter(p=>(!$('buyers').checked||p.bought>0)&&`${p.username} ${p.id}`.toLowerCase().includes(q)).map(p=>{
+    const tr=document.createElement('tr');
+    for(const v of [p.username,`${rankName(p.xp)} (${p.xp})`,p.coins,p.bought,p.usdt,`${p.kills} / ${p.deaths}`,`${p.wins} / ${p.matches}`,when(p.last_seen),when(p.created_at)])tr.insertCell().textContent=v;
+    if(sel.has(p.id))tr.className='selected';
+    tr.onclick=()=>{sel.has(p.id)?sel.delete(p.id):sel.add(p.id);drawPlayers()};
+    return tr;
+  }));
+}
+async function gift(){
+  const gold=Number($('gg').value||0),xp=Number($('gr').value);
+  if(!sel.size||!Number.isInteger(gold)||gold<0||!(gold||xp)){$('msg').textContent='حدد لاعباً واختر ذهباً أو رتبة';return}
+  if(!confirm(`إرسال ${gold} ذهب${xp?' ورتبة '+rankName(xp):''} إلى ${sel.size} لاعب؟`))return;
+  const n=await api('/rest/v1/rpc/bf_admin_gift',{ids:[...sel],p_gold:gold,p_xp:xp});
+  $('gg').value='';$('gr').value=0;sel.clear();
+  await loadPlayers();$('msg').textContent=`تم الإرسال إلى ${n} لاعب`;
+}
+function logout(){
+  $('orders').replaceChildren();
+  T='';O=[];R=[];P=[];sel.clear();seen=null;$('pl').replaceChildren();$('sum').textContent='';$('reports').replaceChildren();
+  $('login').hidden=false;
+  $('logout').hidden=true;
+  ['onlineStat','totalStat','dayStat'].forEach(id=>$(id).textContent='—');$('bans').replaceChildren();$('anns').replaceChildren();
+  $('players').replaceChildren();
+  if(window.bfAdminTimer){clearInterval(window.bfAdminTimer);window.bfAdminTimer=null;}
+  $('msg').textContent='تم تسجيل الخروج';
+}
+async function upload(bucket,path,file,type){
+  if(!T){$('msg').textContent='سجّل الدخول أولاً';throw new Error('login')}
+  $('msg').textContent='جارٍ الرفع...';
+  const r=await fetch(`${U}/storage/v1/object/${bucket}/${path}`,
+    {method:'POST',headers:{apikey:K,Authorization:'Bearer '+T,'Content-Type':type,'x-upsert':'true'},body:file});
+  if(!r.ok){const t=await r.text();$('msg').textContent='فشل الرفع: '+t;throw new Error(t)}
+  return `${U}/storage/v1/object/public/${bucket}/${path}`;
+}
+async function uploadContent(){
+  try {
+  const name=$('cn').value.trim(),f=$('cf').files[0];
+  const ext=f?f.name.split('.').pop().toLowerCase().replace('jpeg','jpg'):'';
+  if(!/^[a-z0-9_]{1,48}$/.test(name)||!['jpg','png','ogg','mp3'].includes(ext)||f.size<1||f.size>8388608){
+    $('msg').textContent='اسم أو ملف غير صالح';return;}
+  const sha256=[...new Uint8Array(await crypto.subtle.digest('SHA-256',await f.arrayBuffer()))]
+    .map(b=>b.toString(16).padStart(2,'0')).join('');
+  const path=`${name}/${sha256}.${ext}`;
+  await upload('bf-content',path,f,{jpg:'image/jpeg',png:'image/png',ogg:'audio/ogg',mp3:'audio/mpeg'}[ext]);
+  await api('/rest/v1/bf_content_files?on_conflict=name',
+    {name,ext,path,sha256,size:f.size,updated_at:new Date().toISOString()},'resolution=merge-duplicates');
+  $('msg').textContent='تم النشر';
+  } catch(e) { $('msg').textContent='تعذر نشر المحتوى: '+(e.message||e); }
+}
+async function removeContent(){
+  const name=$('cn').value.trim();
+  if(!name||!T){$('msg').textContent='سجّل الدخول وأدخل اسم المحتوى';return;}
+  const r=await fetch(U+'/rest/v1/bf_content_files?name=eq.'+encodeURIComponent(name),
+    {method:'DELETE',headers:{apikey:K,Authorization:'Bearer '+T}});
+  $('msg').textContent=r.ok?'تم الحذف':'تعذر الحذف: '+await r.text();
+}
+async function uploadApk(){
+  try {
+  const f=$('apk').files[0],vc=+$('vc').value;
+  if(!f||!Number.isInteger(vc)||vc<1){$('msg').textContent='اختر APK وأدخل رقم الإصدار';return;}
+  $('ur').value=await upload('bf-releases',`blockfield-${vc}-${Date.now()}.apk`,f,'application/vnd.android.package-archive');
+  $('sz').value=(f.size/1048576).toFixed(1);
+  $('msg').textContent='تم الرفع. اضغط «نشر»';
+  } catch(e) { $('msg').textContent='تعذر رفع APK: '+(e.message||e); }
+}
+const release=()=>api('/rest/v1/bf_releases?on_conflict=version_code',{
+  version_code:+$('vc').value,version_name:$('vn').value,notes:$('no').value,
+  url:$('ur').value,size_mb:+$('sz').value,mandatory:$('md').checked
+},'resolution=merge-duplicates');
+</script>
+</body></html>
